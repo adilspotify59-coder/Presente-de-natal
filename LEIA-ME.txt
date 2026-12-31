@@ -1,0 +1,16 @@
+PRESENTE DIGITAL DE NATAL
+
+1. Abre index.html para testar no computador.
+2. Edita index.html num editor de texto:
+   - Procura PASSWORD = "minhaestrelinha" e troca pela vossa senha.
+   - A justificação do presente já foi personalizada com os calções, óculos, sandálias, blusa, chocolates e bombons.
+   - Personaliza a carta, se quiseres.
+3. Mantém capa-natal.png na mesma pasta que index.html.
+4. Para música: no site, escolhe um ficheiro MP3/áudio no telemóvel. O navegador exige um toque/interação antes de tocar áudio.
+5. Para publicar grátis, cria um repositório público no GitHub, envia index.html e capa-natal.png e ativa Settings > Pages > Deploy from a branch > main > /(root).
+6. Depois de obteres o link público, cria um QR Code com esse link. O QR só funcionará depois de o site estar publicado.
+
+Nota: a password é uma brincadeira de entrada no lado do navegador, não uma proteção forte; alguém com conhecimentos técnicos pode encontrá-la no código.
+
+
+Atualização: o acesso é feito pelo mini-teste de 3 perguntas. Inclui uma melodia natalina original gerada no próprio site; toca no botão depois de desbloquear.

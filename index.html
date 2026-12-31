@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08251b">
+<title>Uma surpresa para ti ❤️</title>
+<style>
+:root{--green:#08251b;--gold:#f8d889;--red:#8f1021}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#061a14;color:#fff8e8;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px 16px;background:linear-gradient(180deg,rgba(2,18,13,.30),rgba(2,18,13,.58)),url('capa-natal.png') center/cover no-repeat;position:relative}
+.hero-content{width:min(720px,100%);padding:28px 18px;text-shadow:0 2px 12px #000}
+.eyebrow{color:#ffe4a0;letter-spacing:3px;text-transform:uppercase;font-size:.75rem}
+h1{font-size:clamp(2.5rem,9vw,5.8rem);line-height:1.02;color:#ffe3a0;margin:14px 0;text-shadow:0 0 22px #d99b35}
+.subtitle{font-size:clamp(1.1rem,4vw,1.6rem);font-style:italic}
+button{border:1px solid #ffdf8b;border-radius:999px;background:linear-gradient(135deg,#a7192b,#650b1b);color:#fff5d9;padding:15px 26px;font-size:1rem;font-weight:bold;box-shadow:0 0 22px #d69b3b66;cursor:pointer}
+button:active{transform:scale(.98)}
+#openBtn{margin-top:20px}
+section{padding:70px 20px;max-width:850px;margin:auto;text-align:center}
+h2{color:#ffdc91;font-size:clamp(1.8rem,6vw,2.7rem)}
+p{font-size:1.13rem;line-height:1.8}
+.card{background:linear-gradient(145deg,#0d3325,#071d16);border:1px solid #c99c4e66;border-radius:22px;padding:28px;margin:22px auto;box-shadow:0 14px 40px #0005}
+.small{font-size:.9rem;color:#e8d7b2}
+.hidden{display:none!important}
+.gate{position:fixed;inset:0;z-index:10;background:linear-gradient(#04170feF,#04170ff5),url('capa-natal.png') center/cover;display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-box{width:min(440px,100%);text-align:center;background:#09251fee;border:1px solid #e8c477;border-radius:24px;padding:30px 22px;box-shadow:0 20px 70px #0009}
+.gate input{width:100%;padding:14px;border-radius:12px;border:1px solid #d9b96e;background:#fffaf0;color:#24180c;font-size:1rem;margin:12px 0;text-align:center}
+#error{color:#ffb5b5;min-height:22px}
+#musicPanel{margin-top:24px}
+#musicFile{max-width:100%;color:#f8e8c4}
+.snow{position:fixed;top:-12px;z-index:5;pointer-events:none;color:white;animation:fall linear forwards;text-shadow:0 0 8px white}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.15}}
+footer{padding:30px;text-align:center;color:#d8c79f;font-size:.9rem}
+.heart{color:#ff657c}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <div class="gate-box">
+    <div style="font-size:2.5rem">🎁</div>
+    <p class="eyebrow">Uma surpresa só tua</p>
+    <h2 style="margin:8px 0">Antes de abrir, prova que és tu! 😏</h2>
+    <p class="small">Responde às 3 perguntinhas para desbloquear o teu presente. ❤️</p>
+    <p id="gateCount" class="eyebrow">Pergunta 1 de 3</p>
+    <h3 id="gateQuestion" style="color:#ffe1a0">Qual é o bolo que conquista o teu coração?</h3>
+    <div id="gateAnswers" style="display:grid;gap:10px;margin-top:18px">
+      <button type="button" data-ok="0">Bolo de chocolate 🍫</button>
+      <button type="button" data-ok="1">Bolo de laranja 🍊</button>
+      <button type="button" data-ok="0">Bolo de cenoura 🥕</button>
+    </div>
+    <p id="error" aria-live="polite"></p>
+  </div>
+</div>
+
+<header class="hero">
+ <div class="hero-content">
+  <div class="eyebrow">Com carinho, neste Natal</div>
+  <h1>Para a minha Princesa <span class="heart">♡</span></h1>
+  <div class="subtitle">Tenho uma pequena surpresa para ti...</div>
+  <p>Há presentes que se embrulham. Outros fazem-se com amor.</p>
+  <button id="openBtn">🎁 Abrir o meu presente</button>
+  <div id="musicPanel" class="hidden">
+    <p class="small">Uma melodia natalina original para acompanhar a tua surpresa. 🎄🎶</p>
+    <button id="musicBtn" type="button">▶ Tocar música natalina</button>
+    <p class="small" id="musicStatus">A música começa quando tocares no botão.</p>
+  </div>
+ </div>
+</header>
+
+<main id="letter" class="hidden">
+ <section>
+  <div style="font-size:2rem">✨ ❤️ ✨</div>
+  <h2>Uma carta para ti</h2>
+  <div class="card">
+   <p>Olá, dona oficial das provocações… 😏❤️</p>
+   <p>Sei que gostas de praia, de passear comigo, de bolo de laranja e, aparentemente, de testar a minha paciência sempre que tens oportunidade. 😂 Não sei como consegues juntar tanta coisa numa só pessoa, mas confesso que já me habituei ao teu jeito.</p>
+   <p>Também sei que gostas que te acompanhe e que, de vez em quando, aparece a acusação de que te troco pelos meus amigos. Primeiro: não precisas de abrir um processo por cada saída minha. 😂 Segundo: gosto de estar com os meus amigos, mas isso não significa que não queira estar contigo. Os nossos momentos também são importantes para mim — e quero continuar a criar muitos contigo.</p>
+   <p>Lembro-me de quando escrevias poesias. Dizias que agora te falta inspiração, mas talvez estejas só à espera de uma boa história para voltar a escrever. Fica a dica: ainda tens alguém que pode ser a tua inspiração… embora esse alguém às vezes te irrite um bocadinho. 😌</p>
+   <p>Preparei este presente a pensar nas coisas de que gostas e em algumas de que precisas. Não é uma tentativa de comprar o teu bom humor — até porque sei que isso seria uma missão cara e provavelmente impossível. 😂</p>
+   <p>Espero que uses tudo, que aproveites muitos dias de praia, que comas os chocolates sem os esconder de mim e que um dia ainda me escrevas uma poesia. Pode ser curta. Não vou exigir rimas… desta vez.</p>
+   <p>Gosto muito de ti, minha provocadora favorita. Feliz Natal! ❤️</p>
+   <p><b>Assinado:</b> o namorado que às vezes te irrita, às vezes é acusado de te trocar pelos amigos, mas que escolheu preparar-te esta surpresa com carinho. 😘</p></div>
+ </section>
+ <section>
+  <h2>Porque escolhi este presente 🎀</h2>
+  <div class="card">
+   <p>Escolhi este presente porque sei o quanto gostas de praia e queria preparar-te para aproveitares os teus dias de sol com conforto e estilo. ❤️</p>
+   <p>Preparei um pequeno kit de praia: uns calções, uma blusa, sandálias e uns óculos de praia. E os óculos não foram escolhidos ao acaso: lembrei-me de que perdeste os teus e de que precisas deles por causa da tua visão. Queria ajudar-te a voltar a aproveitar o sol e a paisagem com mais conforto. 🥰</p>
+   <p>E porque um dia de praia também merece um lado docinho, acrescentei chocolates e bombons. Afinal, já és uma tentação, mas achei que não fazia mal reforçar a dose. 😂🍫</p>
+   <p>Não é só roupa e acessórios: é a minha maneira de dizer que presto atenção às pequenas coisas e que me lembro do que precisas. Agora tens o kit quase completo para a praia. Só falta não perderes os óculos outra vez… porque não vou abrir uma loja de ótica só para ti. 😂❤️</p>
+   <p>Os chocolates e bombons são para adoçar os dias — embora, conhecendo-te, talvez continues a preferir bolo de laranja. Fica registado: para a próxima, já sei qual é o reforço obrigatório. 🍊🍫</p>
+   <p><b>Nota:</b> se os óculos forem graduados, confirma que têm a graduação adequada à tua visão — quero que fiques bonita, mas também que vejas tudo direitinho! ❤️</p>
+  </div>
+ </section>
+ 
+<section id="quiz">
+  <h2>Será que te conheço assim tão bem? 😏</h2>
+  <p class="small">Um mini-teste sobre a pessoa que mais gosta de me provocar.</p>
+  <div class="card" id="quizCard">
+    <p id="questionCount" class="eyebrow">Pergunta 1 de 3</p>
+    <h3 id="question" style="color:#ffe1a0">Qual é o bolo que conquista o teu coração?</h3>
+    <div id="answers" style="display:grid;gap:10px;margin-top:20px">
+      <button type="button" data-answer="wrong">Bolo de chocolate 🍫</button>
+      <button type="button" data-answer="correct">Bolo de laranja 🍊</button>
+      <button type="button" data-answer="wrong">Bolo de cenoura 🥕</button>
+    </div>
+    <p id="quizFeedback" aria-live="polite" style="min-height:28px;color:#ffdf98"></p>
+    <button id="nextQuestion" class="hidden" type="button">Próxima pergunta ➜</button>
+  </div>
+</section>
+
+ <section>
+  <h2>Uma última coisa...</h2>
+  <div class="card">
+   <p>Se o Pai Natal me perguntasse o que quero no próximo Natal, provavelmente diria que quero continuar a colecionar momentos contigo.</p>
+   <p style="font-size:1.5rem;color:#ffdf98">Feliz Natal, meu amor! 🎄</p>
+   <p>És uma das minhas partes favoritas da vida. <span class="heart">❤️</span></p>
+  </div>
+  <button id="againBtn">Ler outra vez 💌</button>
+ </section>
+</main>
+<footer>Feito com amor, especialmente para ti. <span class="heart">♥</span></footer>
+<script>
+const gate = document.getElementById("gate");
+const error = document.getElementById("error");
+const gateQuestions = [
+ {q:"Qual é o bolo que conquista o teu coração?", a:["Bolo de chocolate 🍫","Bolo de laranja 🍊","Bolo de cenoura 🥕"], ok:1},
+ {q:"Quem é a especialista em provocar o namorado?", a:["O namorado 😇","Ela, claro 😂","Os dois por igual"], ok:1},
+ {q:"Quando ela quer passear, o que espera do namorado?", a:["Que vá com ela ❤️","Que fique com os amigos 😅","Que mande só uma mensagem"], ok:0}
+];
+let gateStep=0;
+function showGateQuestion(){
+ const q=gateQuestions[gateStep];
+ document.getElementById("gateCount").textContent=`Pergunta ${gateStep+1} de 3`;
+ document.getElementById("gateQuestion").textContent=q.q;
+ const area=document.getElementById("gateAnswers"); area.innerHTML="";
+ q.a.forEach((answer,i)=>{
+  const btn=document.createElement("button"); btn.type="button"; btn.textContent=answer;
+  btn.addEventListener("click",()=>{
+   if(i!==q.ok){error.textContent="Eish… tenta outra vez, tu sabes isso! 😏❤️";return;}
+   gateStep++;
+   if(gateStep===gateQuestions.length){
+    gate.classList.add("hidden");
+    document.getElementById("letter").classList.remove("hidden");
+    document.getElementById("musicPanel").classList.remove("hidden");
+    snow(55);
+   } else {error.textContent="Muito bem! Próxima…";showGateQuestion();}
+  });
+  area.appendChild(btn);
+ });
+}
+showGateQuestion();
+document.getElementById("openBtn").addEventListener("click",()=>{
+ document.getElementById("letter").classList.remove("hidden");
+ document.getElementById("musicPanel").classList.remove("hidden");
+ snow(65);
+ document.getElementById("letter").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("againBtn").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+// Melodia natalina original, criada com Web Audio (sem ficheiros externos).
+let audioCtx=null, musicTimer=null, musicPlaying=false;
+function playChristmasTune(){
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return;
+ audioCtx=audioCtx||new AC();
+ if(audioCtx.state==="suspended")audioCtx.resume();
+ const notes=[659,659,659,659,659,659,659,784,523,587,659,698,698,698,698,698,659,659,659,659,587,587,659,587,784];
+ let t=audioCtx.currentTime+0.08;
+ notes.forEach((freq,i)=>{
+  const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+  osc.type="sine";osc.frequency.value=freq;
+  gain.gain.setValueAtTime(0.0001,t);
+  gain.gain.exponentialRampToValueAtTime(0.12,t+0.025);
+  gain.gain.exponentialRampToValueAtTime(0.0001,t+0.22);
+  osc.connect(gain);gain.connect(audioCtx.destination);
+  osc.start(t);osc.stop(t+0.24);t+=([2,5,7,11,14,18,22].includes(i)?0.42:0.28);
+ });
+ return t-audioCtx.currentTime;
+}
+document.getElementById("musicBtn").addEventListener("click",()=>{
+ const btn=document.getElementById("musicBtn");
+ if(musicPlaying){clearInterval(musicTimer);musicPlaying=false;btn.textContent="▶ Tocar música natalina";return;}
+ const duration=playChristmasTune();if(!duration)return;
+ musicPlaying=true;btn.textContent="■ Parar música";
+ musicTimer=setInterval(()=>{if(musicPlaying)playChristmasTune();},duration*1000);
+});
+function snow(count){
+ for(let i=0;i<count;i++){
+  const s=document.createElement("span"); s.className="snow"; s.textContent=Math.random()>.5?"❄":"✦";
+  s.style.left=Math.random()*100+"vw"; s.style.fontSize=(8+Math.random()*15)+"px";
+  s.style.animationDuration=(5+Math.random()*8)+"s"; s.style.opacity=.35+Math.random()*.6;
+  document.body.appendChild(s); setTimeout(()=>s.remove(),14000);
+ }
+}
+setInterval(()=>{if(!document.hidden)snow(3)},900);
+
+const quizQuestions = [
+ {q:"Qual é o bolo que conquista o teu coração?",a:["Bolo de chocolate 🍫","Bolo de laranja 🍊","Bolo de cenoura 🥕"],correct:1,ok:"Acertaste! Bolo de laranja, claro. Já estou a aprender. 🍊",no:"Errado! Essa informação devia estar no teu manual de instruções. 😂"},
+ {q:"Quem é a especialista em provocar o namorado?",a:["Eu, obviamente 😇","Tu, e nem tentas disfarçar 😏","Os dois, em equipa 😂"],correct:1,ok:"Exatamente! Finalmente admites o teu talento. 😂",no:"Vamos lá… sabemos muito bem quem começa as provocações. 😌"},
+ {q:"Quando ela quer passear, o que espera do namorado?",a:["Que vá com ela ❤️","Que fique em casa com os amigos","Que marque uma reunião primeiro 😂"],correct:0,ok:"Isso mesmo. E eu também gosto dos nossos passeios. ❤️",no:"Resposta suspeita! A vontade é ter companhia, não é? 😏"}
+];
+let quizIndex=0;
+function renderQuiz(){
+ const item=quizQuestions[quizIndex];
+ document.getElementById("questionCount").textContent=`Pergunta ${quizIndex+1} de ${quizQuestions.length}`;
+ document.getElementById("question").textContent=item.q;
+ document.getElementById("quizFeedback").textContent="";
+ document.getElementById("nextQuestion").classList.add("hidden");
+ const answers=document.getElementById("answers"); answers.innerHTML="";
+ item.a.forEach((answer,i)=>{
+  const b=document.createElement("button"); b.type="button"; b.textContent=answer;
+  b.addEventListener("click",()=>{
+   [...answers.children].forEach(x=>x.disabled=true);
+   document.getElementById("quizFeedback").textContent=i===item.correct?item.ok:item.no;
+   document.getElementById("nextQuestion").classList.remove("hidden");
+  });
+  answers.appendChild(b);
+ });
+}
+document.getElementById("nextQuestion").addEventListener("click",()=>{
+ quizIndex++;
+ if(quizIndex<quizQuestions.length) renderQuiz();
+ else {
+  document.getElementById("questionCount").textContent="Teste concluído ❤️";
+  document.getElementById("question").textContent="Parabéns! Passaste no teste.";
+  document.getElementById("answers").innerHTML="";
+  document.getElementById("quizFeedback").textContent="Afinal, conheço-te mesmo bem… até às tuas provocações! 😂";
+  document.getElementById("nextQuestion").classList.add("hidden");
+ }
+});
+renderQuiz();
+
+</script>
+</body>
+</html>
